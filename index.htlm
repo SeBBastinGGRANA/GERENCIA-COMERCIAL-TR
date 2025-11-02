@@ -1,0 +1,904 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TYM Tendencia y Moda - Marroquinería Artesanal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        /* Navegación */
+        nav {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            color: #e74c3c;
+        }
+
+        /* Encabezado */
+        .header {
+            background: linear-gradient(135deg, #8b4513 0%, #a0522d 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Secciones */
+        section {
+            background: white;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        section h2 {
+            color: #8b4513;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #a0522d;
+            padding-bottom: 0.5rem;
+        }
+
+        section h3 {
+            color: #a0522d;
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        section p {
+            margin-bottom: 1rem;
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        .quote {
+            background-color: #f5e6d3;
+            border-left: 4px solid #8b4513;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+            color: #5d4037;
+        }
+
+        /* Valores corporativos */
+        .valores {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .valor {
+            background: linear-gradient(135deg, #fef5e7 0%, #fdebd0 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #8b4513;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .valor h4 {
+            color: #8b4513;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Tablas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        table thead {
+            background-color: #8b4513;
+            color: white;
+        }
+
+        table th, table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table tbody tr:hover {
+            background-color: #f5e6d3;
+        }
+
+        table tbody tr:nth-child(even) {
+            background-color: #faf9f7;
+        }
+
+        /* Estructura comercial */
+        .estructura {
+            background: linear-gradient(135deg, #f5e6d3 0%, #fdebd0 100%);
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .estructura h3 {
+            color: #8b4513;
+            margin-bottom: 1rem;
+        }
+
+        .estructura ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .estructura li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .estructura li:before {
+            content: "👜";
+            position: absolute;
+            left: 0;
+            color: #8b4513;
+        }
+
+        /* Cálculo de fuerza comercial */
+        .calculo {
+            background-color: #e8f4f8;
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            margin: 1.5rem 0;
+        }
+
+        .calculo h3 {
+            color: #2c3e50;
+        }
+
+        .formula {
+            background: white;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            font-size: 1.1rem;
+            color: #8b4513;
+        }
+
+        /* Grid de territorios */
+        .territorios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .territorio-card {
+            background: linear-gradient(135deg, #e8f4f8 0%, #d4e6f1 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-top: 4px solid #3498db;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .territorio-card h4 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        /* Remuneración */
+        .remuneracion-tabla {
+            overflow-x: auto;
+        }
+
+        /* Pie de página */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+                padding: 0 1rem;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            nav a {
+                font-size: 0.9rem;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            table th, table td {
+                padding: 0.75rem;
+            }
+        }
+
+        /* Botones */
+        .btn {
+            background-color: #8b4513;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #a0522d;
+        }
+
+        /* Acordeón */
+        .accordion-item {
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            background-color: #f5e6d3;
+            padding: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            color: #8b4513;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .accordion-header:hover {
+            background-color: #fdebd0;
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 1rem;
+            background-color: white;
+        }
+
+        .accordion-content.active {
+            display: block;
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-icon.active {
+            transform: rotate(180deg);
+        }
+
+        /* Indicador de sección activa */
+        .active-section {
+            display: block;
+        }
+
+        .hidden-section {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <nav>
+        <ul>
+            <li><a onclick="mostrarSeccion('inicio')">Inicio</a></li>
+            <li><a onclick="mostrarSeccion('historia')">Historia</a></li>
+            <li><a onclick="mostrarSeccion('estructura')">Estructura Comercial</a></li>
+            <li><a onclick="mostrarSeccion('clientes')">Clientes</a></li>
+            <li><a onclick="mostrarSeccion('territorios')">Territorios</a></li>
+            <li><a onclick="mostrarSeccion('remuneracion')">Remuneración</a></li>
+        </ul>
+    </nav>
+
+    <!-- Encabezado -->
+    <div class="header">
+        <h1>👜 TYM Tendencia y Moda</h1>
+        <p>Marroquinería Artesanal de Lujo Colombiano</p>
+        <p>Donde la Tradición Encuentra la Modernidad</p>
+    </div>
+
+    <!-- Contenido Principal -->
+    <div class="container">
+
+        <!-- SECCIÓN: INICIO -->
+        <section id="inicio" class="active-section">
+            <h2>Bienvenido a TYM Tendencia y Moda</h2>
+            <p>TYM es más que una marca; es una historia de pasión familiar, herencia artesanal y elegancia. Nace en Bogotá en 2022, del sueño de Edilma Méndez por crear marroquinería de lujo que refleje la esencia de la moda colombiana.</p>
+
+            <h3>Resumen Ejecutivo</h3>
+            <p>TYM combina tradición artesanal con diseño contemporáneo, inspirada en las grandes casas de moda europeas, pero con el alma auténtica de la artesanía nacional. Con más de 13 diseños exclusivos, cada pieza es elaborada por encargo, cuidando cada detalle y personalizando el diseño según el estilo de cada cliente.</p>
+
+            <div class="quote">
+                "TYM es una marca que transforma la pasión por la moda en arte hecho cuero. Su crecimiento se proyecta sobre bases sólidas: una estructura clara, un plan comercial con valor compartido y una visión que combina herencia, innovación y sostenibilidad."
+            </div>
+
+            <button class="btn" onclick="mostrarSeccion('historia')">Conocer Nuestra Historia</button>
+        </section>
+
+        <!-- SECCIÓN: HISTORIA, MISIÓN Y VISIÓN -->
+        <section id="historia" class="hidden-section">
+            <h2>Historia, Misión y Visión</h2>
+
+            <h3>📖 Nuestra Historia</h3>
+            <p>TYM Tendencia y Moda nació en Bogotá en el año 2022, en un momento en que el mundo comenzaba a reconstruirse tras la pandemia. Su origen se remonta al sueño de Edilma Méndez, una mujer apasionada por la moda, la elegancia y el arte del cuero.</p>
+
+            <p>Durante años, Edilma se dedicó a comercializar cueros de alta calidad: pieles únicas, texturas irrepetibles y colores vibrantes. Sin embargo, su amor por los bolsos de lujo la llevó a tomar una decisión trascendental: crear una línea propia de marroquinería premium, hecha a mano, que reflejara su buen gusto, su historia y la esencia de la moda colombiana.</p>
+
+            <p>Así nació TYM, una marca que combina tradición artesanal y diseño contemporáneo, inspirada en las grandes casas de moda europeas, pero con el alma y la autenticidad de la artesanía nacional.</p>
+
+            <p>Con el apoyo de su nieto, quien aportó una visión digital y moderna, lanzaron una primera colección de cinco bolsos exclusivos que cautivaron a los clientes desde el primer día. En poco tiempo, las piezas "se vendieron como pan caliente".</p>
+
+            <p>Hoy, TYM cuenta con más de 13 diseños exclusivos y una línea completa de accesorios 100% en cuero, como billeteras, carteras y tarjeteros, tanto para mujer como para hombre. Cada pieza es elaborada por encargo, cuidando cada detalle y personalizando el diseño según el estilo de cada cliente.</p>
+
+            <h3>🎯 Misión</h3>
+            <p>En TYM Tendencia y Moda diseñamos y elaboramos bolsos y accesorios en cuero 100% natural, fusionando tradición artesanal y diseño contemporáneo. Nuestro propósito es ofrecer productos exclusivos, duraderos y personalizados que reflejen el estilo, la elegancia y la autenticidad de cada cliente, impulsando al mismo tiempo la artesanía colombiana y el talento local.</p>
+
+            <h3>👁️ Visión</h3>
+            <p>Para el año 2040, TYM será reconocida como una marca referente en marroquinería de lujo en Colombia y Latinoamérica, destacándose por su compromiso con la calidad, la sostenibilidad y la personalización. Buscamos consolidarnos como una marca que trascienda generaciones, manteniendo viva la herencia artesanal y adaptándola a las nuevas tendencias del mundo de la moda.</p>
+
+            <h3>💎 Valores Corporativos</h3>
+            <div class="valores">
+                <div class="valor">
+                    <h4>🏆 Pasión por la Excelencia</h4>
+                    <p>Cada pieza refleja dedicación, detalle y perfección artesanal.</p>
+                </div>
+                <div class="valor">
+                    <h4>🌟 Autenticidad</h4>
+                    <p>Diseñamos productos únicos que cuentan historias propias.</p>
+                </div>
+                <div class="valor">
+                    <h4>🤝 Tradición y Modernidad</h4>
+                    <p>Honramos el trabajo manual, integrándolo con la innovación y el diseño actual.</p>
+                </div>
+                <div class="valor">
+                    <h4>🌱 Sostenibilidad</h4>
+                    <p>Promovemos el uso responsable del cuero y materiales de alta durabilidad.</p>
+                </div>
+                <div class="valor">
+                    <h4>👨‍👩‍👧‍👦 Familia y Legado</h4>
+                    <p>TYM nace del vínculo entre generaciones, impulsando el emprendimiento con propósito.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: ESTRUCTURA COMERCIAL -->
+        <section id="estructura" class="hidden-section">
+            <h2>Estructura del Área Comercial</h2>
+
+            <h3>📊 Estructura Actual</h3>
+            <p>La empresa cuenta con una estructura familiar y funcional que permite mantener cercanía con los clientes y personalizar cada venta.</p>
+
+            <div class="estructura">
+                <h3>Componentes Actuales:</h3>
+                <ul>
+                    <li><strong>Edilma Méndez:</strong> Fundadora y directora comercial. Lidera el área comercial, toma decisiones de producto y supervisa pedidos.</li>
+                    <li><strong>Nieto:</strong> Encargado de la gestión digital, redes sociales y atención al cliente.</li>
+                    <li>Las ventas se realizan por pedido directo y canales digitales (Instagram y WhatsApp)</li>
+                    <li>Se proyecta incorporar nuevos roles comerciales a medida que la marca crezca</li>
+                </ul>
+            </div>
+
+            <div class="quote">
+                "Actualmente TYM funciona bajo un modelo familiar y artesanal. Aunque no hay una estructura formal, esta organización nos ha permitido mantener cercanía con los clientes y personalizar cada venta."
+            </div>
+
+            <h3>📈 Cálculo de Fuerza Comercial Requerida</h3>
+
+            <div class="calculo">
+                <h4>Datos Actuales:</h4>
+                <ul>
+                    <li><strong>Promedio de clientes mensuales:</strong> 40</li>
+                    <li><strong>Tiempo de atención por cliente:</strong> 1.5 horas</li>
+                    <li><strong>Tiempo disponible por vendedor:</strong> 160 horas/mes</li>
+                </ul>
+
+                <div class="formula">
+                    Fuerza comercial = (40 × 1.5) / 160 = <strong>0.375</strong>
+                </div>
+
+                <h4>Resultado:</h4>
+                <p><strong>Actualmente, 1 vendedor cubre la demanda actual.</strong></p>
+
+                <h4>Proyección:</h4>
+                <p>Al duplicar clientes o abrir nuevos canales, se requerirá un segundo asesor (uno presencial y otro digital).</p>
+            </div>
+
+            <div class="quote">
+                "Con base en el volumen actual de ventas, una persona puede atender el total de clientes mensuales. Sin embargo, al crecer la demanda o abrir nuevos puntos, la empresa necesitará ampliar la fuerza comercial para mantener la calidad del servicio."
+            </div>
+
+            <h3>🎯 Propuesta de Estructura a Mediano Plazo</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rol</th>
+                        <th>Responsabilidades</th>
+                        <th>Beneficio para la Marca</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Gerente Comercial</strong></td>
+                        <td>Supervisa ventas y relaciones con clientes VIP</td>
+                        <td>Liderazgo estratégico y fidelización</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Asesor Digital</strong></td>
+                        <td>Gestiona redes sociales, pedidos y atención virtual</td>
+                        <td>Mayor cobertura online y respuesta rápida</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Asesor Presencial</strong></td>
+                        <td>Maneja showroom y atención personalizada</td>
+                        <td>Experiencia de cliente mejorada en punto físico</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Community Manager</strong></td>
+                        <td>Desarrolla campañas publicitarias y marketing digital</td>
+                        <td>Posicionamiento de marca y engagement</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="quote">
+                "Esta estructura busca profesionalizar el área comercial, integrando funciones presenciales y digitales para fortalecer la experiencia del cliente y aumentar las ventas sostenibles."
+            </div>
+        </section>
+
+        <!-- SECCIÓN: CLIENTES Y CONDICIONES COMERCIALES -->
+        <section id="clientes" class="hidden-section">
+            <h2>Tipología de Clientes y Condiciones Comerciales</h2>
+
+            <h3>👥 Segmentación de Clientes</h3>
+            <p>TYM se dirige a un público con alto interés por la moda, la exclusividad y la calidad. Los clientes de TYM son exigentes y valoran la exclusividad. No buscan productos en masa, sino piezas únicas que transmitan estilo y elegancia.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tipo de Cliente</th>
+                        <th>Características</th>
+                        <th>Necesidades Principales</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Cliente Premium</strong></td>
+                        <td>Mujeres y hombres de estratos 4, 5 y 6, entre 25 y 55 años, profesionales o empresarios</td>
+                        <td>Productos exclusivos, personalizados y de alta calidad</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cliente Estilo de Vida (Lifestyle)</strong></td>
+                        <td>Personas que valoran el diseño, la moda y el origen artesanal</td>
+                        <td>Diseño moderno, materiales auténticos y diferenciación</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cliente Regalo o Corporativo</strong></td>
+                        <td>Compradores ocasionales que buscan detalles elegantes o regalos personalizados</td>
+                        <td>Presentación, grabado de iniciales y empaques de lujo</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>🛍️ Condiciones Comerciales</h3>
+
+            <div class="estructura">
+                <ul>
+                    <li><strong>Modelo de venta:</strong> Por encargo o pedido personalizado</li>
+                    <li><strong>Canales de venta:</strong> Redes sociales (Instagram, WhatsApp) y contacto directo</li>
+                    <li><strong>Tiempo de entrega:</strong> Entre 5 y 10 días hábiles, según el tipo de diseño</li>
+                    <li><strong>Formas de pago:</strong> Transferencia bancaria, pago en línea o contraentrega (en Bogotá)</li>
+                    <li><strong>Garantía:</strong> 6 meses por defectos de fabricación y de por vida con el cuero</li>
+                    <li><strong>Descuentos:</strong> Ocasionales para clientes frecuentes o lanzamientos de colección</li>
+                    <li><strong>Packaging:</strong> Presentación premium con sello artesanal y certificado de autenticidad</li>
+                </ul>
+            </div>
+
+            <div class="quote">
+                "Las condiciones comerciales de TYM reflejan el valor del trabajo artesanal. Cada pieza se produce bajo pedido, asegurando exclusividad y personalización. Además, ofrecemos flexibilidad en pagos y un empaque que eleva la experiencia de compra."
+            </div>
+
+            <h3>💝 Estrategia de Fidelización y Valor Compartido</h3>
+            <div class="estructura">
+                <ul>
+                    <li><strong>Club TYM Privé:</strong> Para clientes recurrentes con descuentos y prioridad en nuevos lanzamientos</li>
+                    <li><strong>Sistema de Referidos:</strong> "Recomienda y gana" incentivos especiales</li>
+                    <li><strong>Personalización Avanzada:</strong> Iniciales, colores exclusivos y diseños únicos</li>
+                    <li><strong>Campañas Responsables:</strong> Enfoque en valor artesanal colombiano y sostenibilidad</li>
+                </ul>
+            </div>
+
+            <div class="quote">
+                "Queremos que nuestros clientes no solo compren, sino que sientan que pertenecen a una comunidad que valora la moda responsable, el diseño local y la historia detrás de cada pieza."
+            </div>
+        </section>
+
+        <!-- SECCIÓN: TERRITORIOS -->
+        <section id="territorios" class="hidden-section">
+            <h2>Estrategia de Territorios de Ventas</h2>
+
+            <h3>🗺️ Territorios Actuales</h3>
+            <p>TYM opera principalmente en Bogotá, donde Edilma atiende a los clientes de manera presencial. Sin embargo, gracias a la digitalización y al apoyo de su nieto, la marca ha logrado llegar a clientes de otras ciudades como Medellín, Cali y Bucaramanga a través de redes sociales.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tipo de Territorio</th>
+                        <th>Descripción</th>
+                        <th>Responsable</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Territorio Físico (Bogotá)</strong></td>
+                        <td>Ventas presenciales y pedidos por recomendación. Entregas locales.</td>
+                        <td>Edilma Méndez</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Territorio Digital (Nacional)</strong></td>
+                        <td>Ventas a través de Instagram y WhatsApp. Envíos a diferentes ciudades del país.</td>
+                        <td>Nieto (ventas digitales)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>🚀 Propuesta de Territorios a Futuro</h3>
+            <p>Para fortalecer la presencia comercial, TYM propone dividir su cobertura en tres niveles estratégicos:</p>
+
+            <div class="territorios-grid">
+                <div class="territorio-card">
+                    <h4>📍 Nivel 1: Local (Bogotá)</h4>
+                    <p><strong>Territorio:</strong> Bogotá</p>
+                    <p><strong>Estrategia:</strong> Fortalecer ventas presenciales y showroom en zonas premium (Zona T, Usaquén, Chicó).</p>
+                    <p><strong>Acciones:</strong> Atención personalizada y eventos exclusivos.</p>
+                </div>
+
+                <div class="territorio-card">
+                    <h4>🇨🇴 Nivel 2: Nacional (Colombia)</h4>
+                    <p><strong>Territorio:</strong> Colombia</p>
+                    <p><strong>Estrategia:</strong> Aumentar presencia digital y alianzas con boutiques.</p>
+                    <p><strong>Acciones:</strong> Venta online y convenios con tiendas multimarca.</p>
+                </div>
+
+                <div class="territorio-card">
+                    <h4>🌎 Nivel 3: Internacional (Latinoamérica)</h4>
+                    <p><strong>Territorio:</strong> Panamá, México y otros países</p>
+                    <p><strong>Estrategia:</strong> Explorar exportación artesanal a nivel regional.</p>
+                    <p><strong>Acciones:</strong> Ventas por catálogo digital y colaboraciones.</p>
+                </div>
+            </div>
+
+            <div class="quote">
+                "La expansión por territorios permitirá a TYM crecer de forma organizada. Primero, consolidaremos la presencia local en Bogotá; luego fortaleceremos el canal digital nacional; y finalmente proyectaremos la marca a nivel internacional con una propuesta artesanal de lujo colombiano."
+            </div>
+
+            <div class="quote">
+                "Definir territorios no significa solo dónde vendemos, sino cómo queremos posicionar nuestra marca en cada espacio. En TYM, cada territorio representa una oportunidad para compartir la historia, la elegancia y el arte detrás de nuestros productos."
+            </div>
+        </section>
+
+        <!-- SECCIÓN: REMUNERACIÓN Y DESARROLLO -->
+        <section id="remuneracion" class="hidden-section">
+            <h2>Remuneración y Plan de Desarrollo Comercial</h2>
+
+            <h3>💰 Sistema de Remuneración Actual</h3>
+            <p>Actualmente, la empresa funciona bajo una estructura familiar con sistemas de compensación flexibles:</p>
+
+            <div class="estructura">
+                <ul>
+                    <li><strong>Edilma Méndez:</strong> Participación directa en las utilidades</li>
+                    <li><strong>Nieto:</strong> Recibe una comisión del 10% por ventas digitales</li>
+                    <li><strong>Modelo:</strong> No hay salario fijo, ya que el negocio opera bajo demanda</li>
+                    <li><strong>Incentivos:</strong> Ocasionales en base al rendimiento y cumplimiento de metas mensuales</li>
+                    <li><strong>Motivación:</strong> Se promueve el reconocimiento, confianza y autonomía</li>
+                </ul>
+            </div>
+
+            <div class="quote">
+                "TYM aún no cuenta con una nómina formal, pero maneja un sistema de comisiones y reconocimiento que incentiva el esfuerzo. Al ser un emprendimiento familiar, el trabajo se basa en la confianza y el compromiso compartido."
+            </div>
+
+            <h3>📊 Propuesta de Remuneración a Mediano Plazo</h3>
+            <p>La siguiente propuesta de estructura de remuneración busca profesionalizar el equipo mientras se mantiene la motivación:</p>
+
+            <div class="remuneracion-tabla">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cargo</th>
+                            <th>Tipo de Pago</th>
+                            <th>Incentivo Propuesto</th>
+                            <th>Objetivo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Gerente Comercial (Edilma)</strong></td>
+                            <td>Participación en utilidades</td>
+                            <td>Bono por ventas anuales y fidelización de clientes</td>
+                            <td>Liderazgo estratégico</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Asesor Digital</strong></td>
+                            <td>Sueldo base + comisión</td>
+                            <td>5–10% sobre ventas cerradas en redes sociales</td>
+                            <td>Crecimiento digital</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Asesor Presencial</strong></td>
+                            <td>Sueldo base + comisión</td>
+                            <td>5% sobre ventas directas o personalizadas</td>
+                            <td>Experiencia en punto físico</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Community Manager</strong></td>
+                            <td>Honorarios mensuales</td>
+                            <td>Bono por aumento de seguidores y conversión</td>
+                            <td>Posicionamiento de marca</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="quote">
+                "Este modelo combina estabilidad y motivación. Cada rol tiene una compensación acorde a su impacto en las ventas, fomentando productividad, innovación y compromiso con la marca."
+            </div>
+
+            <h3>🎓 Plan de Desarrollo Comercial</h3>
+            <p>Para fortalecer la identidad de TYM como marca de lujo artesanal, se implementarán las siguientes acciones:</p>
+
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        📚 Capacitación Continua
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <ul style="margin-left: 1rem; margin-top: 1rem;">
+                            <li>Marketing digital y social media</li>
+                            <li>Atención al cliente y servicio personalizado</li>
+                            <li>Fotografía de producto de alta calidad</li>
+                            <li>Ventas consultivas y storytelling</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        💻 Implementación Tecnológica
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <ul style="margin-left: 1rem; margin-top: 1rem;">
+                            <li>CRM (Customer Relationship Management) para gestionar pedidos y clientes</li>
+                            <li>Sistema de inventario digital</li>
+                            <li>Plataforma de e-commerce integrada</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        🤝 Alianzas Estratégicas
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <ul style="margin-left: 1rem; margin-top: 1rem;">
+                            <li>Convenios con boutiques premium en Bogotá</li>
+                            <li>Alianzas con tiendas multimarca a nivel nacional</li>
+                            <li>Colaboraciones con diseñadores y artistas locales</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        💝 Fidelización de Clientes
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <ul style="margin-left: 1rem; margin-top: 1rem;">
+                            <li>Club TYM Privé con beneficios exclusivos</li>
+                            <li>Programa de referidos con recompensas</li>
+                            <li>Eventos exclusivos y lanzamientos VIP</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        📈 Medición y Evaluación
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <ul style="margin-left: 1rem; margin-top: 1rem;">
+                            <li>Medición de desempeño comercial mensual</li>
+                            <li>Retroalimentación constante con el equipo</li>
+                            <li>Análisis de KPIs y objetivos de venta</li>
+                            <li>Ajustes estratégicos según resultados</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h3>🎯 Cultura Comercial</h3>
+            <p>El desarrollo comercial no solo busca aumentar ventas, sino fortalecer la identidad de TYM como marca de lujo artesanal. Se busca formar un equipo apasionado que entienda que vender es compartir una historia y un estilo de vida basado en:</p>
+
+            <div class="valores">
+                <div class="valor">
+                    <h4>Ética Comercial</h4>
+                    <p>Transparencia en todas las transacciones y relaciones con clientes</p>
+                </div>
+                <div class="valor">
+                    <h4>Compromiso</h4>
+                    <p>Dedicación a cada pieza y cada cliente como si fuera especial</p>
+                </div>
+                <div class="valor">
+                    <h4>Amor por la Artesanía</h4>
+                    <p>Valoración del trabajo manual y la tradición colombiana</p>
+                </div>
+            </div>
+
+            <div class="quote">
+                "El desarrollo comercial no solo busca aumentar ventas, sino fortalecer la identidad de TYM como marca de lujo artesanal. Queremos formar un equipo apasionado, que entienda que vender es compartir una historia y un estilo de vida."
+            </div>
+        </section>
+
+        <!-- SECCIÓN: CONCLUSIÓN -->
+        <section id="conclusion" class="active-section" style="background: linear-gradient(135deg, #fef5e7 0%, #fdebd0 100%); margin-top: 3rem;">
+            <h2 style="text-align: center;">Conclusión: Visión Integrada de TYM</h2>
+
+            <p style="text-align: center; font-size: 1.1rem; margin-bottom: 2rem;">
+                <strong>TYM Tendencia y Moda es una marca que transforma la pasión por la moda en arte hecho cuero.</strong>
+            </p>
+
+            <div class="estructura" style="background: white; border: 2px solid #8b4513;">
+                <h3>Pilares del Crecimiento de TYM:</h3>
+                <ul>
+                    <li><strong>Herencia Familiar:</strong> Nace del amor entre generaciones por la artesanía y la excelencia</li>
+                    <li><strong>Estructura Clara:</strong> Plan comercial bien definido con roles profesionales</li>
+                    <li><strong>Valor Compartido:</strong> Cada decisión considera el impacto en clientes, equipo y comunidad</li>
+                    <li><strong>Innovación Sostenible:</strong> Combina tradición artesanal con modernidad digital</li>
+                    <li><strong>Visión Internacional:</strong> Proyecta la marroquinería colombiana a nivel latinoamericano</li>
+                </ul>
+            </div>
+
+            <div class="quote" style="text-align: center; font-weight: bold;">
+                "Su crecimiento se proyecta sobre bases sólidas: una estructura clara, un plan comercial con valor compartido y una visión que combina herencia, innovación y sostenibilidad. TYM no es solo un negocio; es un legado de elegancia, pasión y orgullo colombiano."
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>&copy; 2025 TYM Tendencia y Moda | Marroquinería Artesanal de Lujo Colombiano</p>
+        <p>Bogotá, Colombia | 📞 Contacto directo | 📧 Instagram: @tymtenenciayymoda | WhatsApp: TYM Tendencia y Moda</p>
+        <p><em>"Donde la Tradición Encuentra la Modernidad"</em></p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Función para mostrar secciones
+        function mostrarSeccion(id) {
+            // Ocultar todas las secciones
+            const secciones = document.querySelectorAll('section');
+            secciones.forEach(seccion => {
+                seccion.classList.remove('active-section');
+                seccion.classList.add('hidden-section');
+            });
+
+            // Mostrar la sección seleccionada
+            const seccion = document.getElementById(id);
+            if (seccion) {
+                seccion.classList.remove('hidden-section');
+                seccion.classList.add('active-section');
+
+                // Scroll suave hacia la sección
+                seccion.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Función para toggle del acordeón
+        function toggleAccordion(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.accordion-icon');
+
+            // Cerrar todos los otros items
+            const allItems = document.querySelectorAll('.accordion-item');
+            allItems.forEach(item => {
+                const itemContent = item.querySelector('.accordion-content');
+                const itemIcon = item.querySelector('.accordion-icon');
+                if (item !== header.parentElement && itemContent.classList.contains('active')) {
+                    itemContent.classList.remove('active');
+                    itemIcon.classList.remove('active');
+                }
+            });
+
+            // Toggle el item actual
+            content.classList.toggle('active');
+            icon.classList.toggle('active');
+        }
+
+        // Cargar sección de inicio por defecto
+        window.addEventListener('DOMContentLoaded', () => {
+            mostrarSeccion('inicio');
+        });
+    </script>
+</body>
+</html>
